@@ -1,0 +1,249 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Instrument Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui,
+        sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+    --color-petrol: #114b58;
+    --color-petrol-dark: #0b3640;
+    --color-copper: #c86d51;
+    --color-sand: #e7cfa8;
+    --color-cream: #fcfaf6;
+}
+
+:root {
+    --background: #f9fafb;
+    --foreground: #14222b;
+    --card: rgba(255, 255, 255, 0.78);
+    --card-foreground: #14222b;
+    --popover: rgba(255, 255, 255, 0.96);
+    --popover-foreground: #14222b;
+    --primary: #114b58;
+    --primary-foreground: #ffffff;
+    --secondary: #f4f1ea;
+    --secondary-foreground: #1c2e38;
+    --muted: #f3f4f6;
+    --muted-foreground: #61717d;
+    --accent: #f3efe7;
+    --accent-foreground: #114b58;
+    --destructive: #c94a4a;
+    --destructive-foreground: #ffffff;
+    --border: rgba(20, 42, 54, 0.09);
+    --input: rgba(20, 42, 54, 0.12);
+    --ring: rgba(17, 75, 88, 0.28);
+    --chart-1: #114b58;
+    --chart-2: #c86d51;
+    --chart-3: #d9a760;
+    --chart-4: #3f8f7b;
+    --chart-5: #7d8f9d;
+    --radius: 0.75rem;
+    --sidebar: rgba(255, 255, 255, 0.88);
+    --sidebar-foreground: #273742;
+    --sidebar-primary: #114b58;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #f1f4f5;
+    --sidebar-accent-foreground: #114b58;
+    --sidebar-border: rgba(20, 42, 54, 0.08);
+    --sidebar-ring: rgba(17, 75, 88, 0.25);
+}
+
+.dark {
+    --background: #0c1418;
+    --foreground: #f2f5f7;
+    --card: rgba(19, 30, 36, 0.85);
+    --card-foreground: #f2f5f7;
+    --popover: #131e24;
+    --popover-foreground: #f2f5f7;
+    --primary: #2e8a99;
+    --primary-foreground: #ffffff;
+    --secondary: #192830;
+    --secondary-foreground: #e5ecef;
+    --muted: #18252d;
+    --muted-foreground: #8fa1ad;
+    --accent: #1b2c35;
+    --accent-foreground: #f2f5f7;
+    --destructive: #d95c5c;
+    --destructive-foreground: #ffffff;
+    --border: rgba(255, 255, 255, 0.09);
+    --input: rgba(255, 255, 255, 0.14);
+    --ring: rgba(46, 138, 153, 0.35);
+    --sidebar: #101b21;
+    --sidebar-foreground: #dce4e8;
+    --sidebar-primary: #2e8a99;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #182730;
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: rgba(255, 255, 255, 0.08);
+    --sidebar-ring: rgba(46, 138, 153, 0.35);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground antialiased;
+    }
+}
+
+/* Liquid Glass Canvas & Surfaces */
+.alpha-ambient-bg {
+    background-color: #f8f8f6;
+    background-image:
+        radial-gradient(
+            at 14% 8%,
+            rgba(217, 236, 238, 0.65) 0px,
+            transparent 48%
+        ),
+        radial-gradient(
+            at 88% 12%,
+            rgba(246, 232, 214, 0.72) 0px,
+            transparent 46%
+        ),
+        radial-gradient(
+            at 78% 72%,
+            rgba(242, 226, 206, 0.6) 0px,
+            transparent 52%
+        ),
+        radial-gradient(
+            at 24% 88%,
+            rgba(226, 238, 240, 0.52) 0px,
+            transparent 48%
+        );
+}
+
+.dark .alpha-ambient-bg {
+    background-color: #0b1317;
+    background-image:
+        radial-gradient(at 14% 8%, rgba(17, 75, 88, 0.25) 0px, transparent 48%),
+        radial-gradient(
+            at 88% 12%,
+            rgba(200, 109, 81, 0.12) 0px,
+            transparent 46%
+        );
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.52);
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow:
+        0 1px 2px rgba(17, 41, 52, 0.03),
+        0 12px 36px -8px rgba(17, 41, 52, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.dark .glass-card {
+    background: rgba(16, 26, 32, 0.55);
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+        0 8px 32px -6px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-sidebar {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(22px) saturate(135%);
+    -webkit-backdrop-filter: blur(22px) saturate(135%);
+}
+
+.dark .glass-sidebar {
+    background: rgba(16, 27, 33, 0.9);
+}
+
+.glass-pill {
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid rgba(20, 42, 54, 0.09);
+    box-shadow:
+        0 10px 30px -8px rgba(15, 36, 46, 0.14),
+        0 2px 6px -1px rgba(15, 36, 46, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.dark .glass-pill {
+    background: rgba(22, 35, 42, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Subtle custom scrollbars for sidebar middle scroll area */
+.sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(17, 75, 88, 0.16) transparent;
+    scrollbar-gutter: stable;
+    overscroll-behavior: contain;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+    background-color: rgba(17, 75, 88, 0.16);
+    border-radius: 9999px;
+}

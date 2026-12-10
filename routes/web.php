@@ -10,8 +10,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('dashboard/layout', [AlphaTechController::class, 'saveDashboardLayout'])->name('dashboard.layout');
     Route::redirect('workspace', '/dashboard')->name('workspace');
 
-    Route::get('clients', [AlphaTechController::class, 'clients'])->name('clients.index');
-    Route::post('clients', [AlphaTechController::class, 'storeClient'])->name('clients.store');
+
 
     Route::get('policies', [AlphaTechController::class, 'policies'])->name('policies.index');
     Route::get('risks', [AlphaTechController::class, 'risks'])->name('risks.index');
@@ -25,10 +24,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('inbox', [AlphaTechController::class, 'inbox'])->name('inbox.index');
     Route::patch('inbox/{message}/toggle-read', [AlphaTechController::class, 'toggleInboxRead'])->name('inbox.toggle-read');
-    Route::get('client-emails', [AlphaTechController::class, 'clientEmails'])->name('client-emails.index');
-    Route::get('client-email-addresses', [AlphaTechController::class, 'clientEmailAddresses'])->name('client-email-addresses.index');
-    Route::post('client-email-addresses', [AlphaTechController::class, 'storeClientEmailAddress'])->name('client-email-addresses.store');
-    Route::get('stakeholders', [AlphaTechController::class, 'stakeholders'])->name('stakeholders.index');
 
     Route::get('pdpa', [AlphaTechController::class, 'pdpa'])->name('pdpa.index');
     Route::post('pdpa/consents', [AlphaTechController::class, 'storePdpaConsent'])->name('pdpa.consents.store');

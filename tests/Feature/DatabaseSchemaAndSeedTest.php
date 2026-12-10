@@ -42,7 +42,7 @@ test('database seeder populates all modules and is idempotent', function () {
     expect(Client::query()->count())->toBe(5)
         ->and(Insurer::query()->count())->toBe(7)
         ->and(Stakeholder::query()->count())->toBe(12)
-        ->and(User::query()->count())->toBe(7)
+        ->and(User::query()->count())->toBe(8)
         ->and(SystemFeature::query()->count())->toBe(13)
         ->and(SystemSetting::query()->count())->toBe(11)
         ->and(PaymentTerm::query()->count())->toBe(12)

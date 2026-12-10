@@ -1,4 +1,4 @@
-import { Head, Link, router, usePage } from '@inertiajs/react';
+import { Head, Link, router, usePage } from "@inertiajs/react";
 import {
     AlertTriangle,
     ArrowDown,
@@ -24,44 +24,44 @@ import {
     SlidersHorizontal,
     TrendingUp,
     X,
-} from 'lucide-react';
-import * as React from 'react';
-import { toast } from 'sonner';
+} from "lucide-react";
+import * as React from "react";
+import { toast } from "sonner";
 import {
     AlfaRiskHeatMap,
     type HeatMapCell,
-} from '@/components/alfa-risk-heat-map';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+} from "@/components/alfa-risk-heat-map";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from "@/components/ui/dropdown-menu";
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from '@/components/ui/select';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { withClientQuery } from '@/lib/alfa-navigation';
-import { formatRM, formatShortDate } from '@/lib/formatters';
-import { cn } from '@/lib/utils';
+} from "@/components/ui/select";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { withClientQuery } from "@/lib/alfa-navigation";
+import { formatRM, formatShortDate } from "@/lib/formatters";
+import { cn } from "@/lib/utils";
 
 type PanelType =
-    | 'kpi_grid'
-    | 'action_required'
-    | 'renewal_calendar'
-    | 'risk_heat_map'
-    | 'renewal_pipeline'
-    | 'annual_premium_class'
-    | 'premium_payments'
-    | 'claims_by_status'
-    | 'renewals_60_days'
-    | 'recent_declarations';
+    | "kpi_grid"
+    | "action_required"
+    | "renewal_calendar"
+    | "risk_heat_map"
+    | "renewal_pipeline"
+    | "annual_premium_class"
+    | "premium_payments"
+    | "claims_by_status"
+    | "renewals_60_days"
+    | "recent_declarations";
 
 type PanelSpan = 4 | 5 | 6 | 7 | 8 | 12;
 
@@ -72,9 +72,9 @@ type DashboardPanel = {
 };
 
 type DashboardTabKey =
-    | 'dashboard_overview'
-    | 'dashboard_analysis'
-    | 'dashboard_operations';
+    | "dashboard_overview"
+    | "dashboard_analysis"
+    | "dashboard_operations";
 
 type SavedLayoutRecord = {
     tab_name: DashboardTabKey;
@@ -116,7 +116,7 @@ type DashboardProps = {
         id: string;
         title: string;
         subtitle: string;
-        priority: 'critical' | 'high';
+        priority: "critical" | "high";
         isOverdue?: boolean;
         daysDelta?: number;
         timingLabel?: string;
@@ -175,60 +175,60 @@ type DashboardProps = {
     savedLayouts?: Record<string, SavedLayoutRecord>;
 };
 
-const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 const PANEL_META: Record<PanelType, { label: string; defaultSpan: PanelSpan }> =
     {
-        kpi_grid: { label: 'Key figures (3×2 KPIs)', defaultSpan: 12 },
-        action_required: { label: 'Action required', defaultSpan: 8 },
-        renewal_calendar: { label: 'Renewal calendar', defaultSpan: 4 },
-        risk_heat_map: { label: 'Risk heat map', defaultSpan: 5 },
+        kpi_grid: { label: "Key figures (3×2 KPIs)", defaultSpan: 12 },
+        action_required: { label: "Action required", defaultSpan: 8 },
+        renewal_calendar: { label: "Renewal calendar", defaultSpan: 4 },
+        risk_heat_map: { label: "Risk heat map", defaultSpan: 5 },
         renewal_pipeline: {
-            label: 'Renewal pipeline – next 12 months',
+            label: "Renewal pipeline – next 12 months",
             defaultSpan: 7,
         },
         annual_premium_class: {
-            label: 'Annual premium by class',
+            label: "Annual premium by class",
             defaultSpan: 4,
         },
-        premium_payments: { label: 'Premium payments', defaultSpan: 4 },
-        claims_by_status: { label: 'Claims by status', defaultSpan: 4 },
-        renewals_60_days: { label: 'Renewals (60 days)', defaultSpan: 6 },
-        recent_declarations: { label: 'Recent declarations', defaultSpan: 6 },
+        premium_payments: { label: "Premium payments", defaultSpan: 4 },
+        claims_by_status: { label: "Claims by status", defaultSpan: 4 },
+        renewals_60_days: { label: "Renewals (60 days)", defaultSpan: 6 },
+        recent_declarations: { label: "Recent declarations", defaultSpan: 6 },
     };
 
 const DEFAULT_TAB_PANELS: Record<DashboardTabKey, DashboardPanel[]> = {
     dashboard_overview: [
-        { id: 'w-kpi', type: 'kpi_grid', span: 12 },
-        { id: 'w-action', type: 'action_required', span: 8 },
-        { id: 'w-cal', type: 'renewal_calendar', span: 4 },
-        { id: 'w-heat', type: 'risk_heat_map', span: 5 },
-        { id: 'w-pipe', type: 'renewal_pipeline', span: 7 },
-        { id: 'w-class', type: 'annual_premium_class', span: 4 },
-        { id: 'w-pay', type: 'premium_payments', span: 4 },
-        { id: 'w-claims', type: 'claims_by_status', span: 4 },
+        { id: "w-kpi", type: "kpi_grid", span: 12 },
+        { id: "w-action", type: "action_required", span: 8 },
+        { id: "w-cal", type: "renewal_calendar", span: 4 },
+        { id: "w-heat", type: "risk_heat_map", span: 5 },
+        { id: "w-pipe", type: "renewal_pipeline", span: 7 },
+        { id: "w-class", type: "annual_premium_class", span: 4 },
+        { id: "w-pay", type: "premium_payments", span: 4 },
+        { id: "w-claims", type: "claims_by_status", span: 4 },
     ],
     dashboard_analysis: [
-        { id: 'a-heat', type: 'risk_heat_map', span: 5 },
-        { id: 'a-pipe', type: 'renewal_pipeline', span: 7 },
-        { id: 'a-class', type: 'annual_premium_class', span: 6 },
-        { id: 'a-claims', type: 'claims_by_status', span: 6 },
+        { id: "a-heat", type: "risk_heat_map", span: 5 },
+        { id: "a-pipe", type: "renewal_pipeline", span: 7 },
+        { id: "a-class", type: "annual_premium_class", span: 6 },
+        { id: "a-claims", type: "claims_by_status", span: 6 },
     ],
     dashboard_operations: [
-        { id: 'o-action', type: 'action_required', span: 7 },
-        { id: 'o-ren60', type: 'renewals_60_days', span: 5 },
-        { id: 'o-pay', type: 'premium_payments', span: 6 },
-        { id: 'o-decl', type: 'recent_declarations', span: 6 },
+        { id: "o-action", type: "action_required", span: 7 },
+        { id: "o-ren60", type: "renewals_60_days", span: 5 },
+        { id: "o-pay", type: "premium_payments", span: 6 },
+        { id: "o-decl", type: "recent_declarations", span: 6 },
     ],
 };
 
 const SPAN_CLASS_MAP: Record<PanelSpan, string> = {
-    4: 'lg:col-span-4',
-    5: 'lg:col-span-5',
-    6: 'lg:col-span-6',
-    7: 'lg:col-span-7',
-    8: 'lg:col-span-8',
-    12: 'lg:col-span-12',
+    4: "lg:col-span-4",
+    5: "lg:col-span-5",
+    6: "lg:col-span-6",
+    7: "lg:col-span-7",
+    8: "lg:col-span-8",
+    12: "lg:col-span-12",
 };
 
 export default function Dashboard({
@@ -246,17 +246,17 @@ export default function Dashboard({
     savedLayouts = {},
 }: DashboardProps) {
     const { alfaContext } = usePage().props;
-    const selectedClientCode = alfaContext?.selectedClientCode ?? 'all';
+    const selectedClientCode = alfaContext?.selectedClientCode ?? "all";
     const portfolioCount = alfaContext?.portfolioCount ?? 2;
-    const currentDateLabel = alfaContext?.currentDate ?? '09 Dec 2026';
-    const todayIso = summary.todayIso ?? '2026-12-09';
+    const currentDateLabel = alfaContext?.currentDate ?? "09 Dec 2026";
+    const todayIso = summary.todayIso ?? "2026-12-09";
 
     const selectedClient = alfaContext?.clients.find(
         (c) => c.code === selectedClientCode,
     );
 
     const [activeTab, setActiveTab] =
-        React.useState<DashboardTabKey>('dashboard_overview');
+        React.useState<DashboardTabKey>("dashboard_overview");
     const [customizing, setCustomizing] = React.useState(false);
     const [maximizedId, setMaximizedId] = React.useState<string | null>(null);
     const [draggedId, setDraggedId] = React.useState<string | null>(null);
@@ -280,16 +280,16 @@ export default function Dashboard({
     }));
 
     const [calendarDate, setCalendarDate] = React.useState(() => {
-        const [y, m, d] = todayIso.split('-').map(Number);
+        const [y, m, d] = todayIso.split("-").map(Number);
         return y && m && d ? new Date(y, m - 1, d) : new Date(2026, 11, 9);
     });
     const [hoveredMonth, setHoveredMonth] = React.useState<string | null>(null);
 
     const viewYear = calendarDate.getFullYear();
     const viewMonth = calendarDate.getMonth();
-    const monthTitle = calendarDate.toLocaleDateString('en-US', {
-        month: 'long',
-        year: 'numeric',
+    const monthTitle = calendarDate.toLocaleDateString("en-US", {
+        month: "long",
+        year: "numeric",
     });
 
     const calendarCells = React.useMemo(() => {
@@ -301,14 +301,14 @@ export default function Dashboard({
             cells.push({ day: null, iso: null });
         }
         for (let d = 1; d <= daysInMonth; d++) {
-            const iso = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+            const iso = `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
             cells.push({ day: d, iso });
         }
         return cells;
     }, [viewYear, viewMonth]);
 
     const monthPolicies = React.useMemo(() => {
-        const prefix = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
+        const prefix = `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}`;
         return calendarPolicies.filter((p) => p.expiryDate.startsWith(prefix));
     }, [calendarPolicies, viewYear, viewMonth]);
 
@@ -343,9 +343,9 @@ export default function Dashboard({
 
     const greetingText = React.useMemo(() => {
         const hr = new Date().getHours();
-        if (hr < 12) return 'Good morning';
-        if (hr < 18) return 'Good afternoon';
-        return 'Good evening';
+        if (hr < 12) return "Good morning";
+        if (hr < 18) return "Good afternoon";
+        return "Good evening";
     }, []);
 
     const currentPanels = panelsByTab[activeTab] ?? [];
@@ -414,7 +414,7 @@ export default function Dashboard({
     const saveLayout = () => {
         setSaving(true);
         router.post(
-            '/dashboard/layout',
+            "/dashboard/layout",
             {
                 tab_name: activeTab,
                 panels: currentPanels,
@@ -435,7 +435,7 @@ export default function Dashboard({
         }));
         setMaximizedId(null);
         router.post(
-            '/dashboard/layout',
+            "/dashboard/layout",
             {
                 tab_name: activeTab,
                 panels: defaults,
@@ -446,20 +446,20 @@ export default function Dashboard({
     };
 
     const kpiCardClass =
-        'glass-card group relative rounded-2xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#114b58]/35 hover:shadow-md';
+        "glass-card group relative rounded-2xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#114b58]/35 hover:shadow-md";
 
     const nestedTileClass =
-        'rounded-[14px] border shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]';
+        "rounded-[14px] border shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]";
 
     const renderPanelContent = (type: PanelType) => {
         switch (type) {
-            case 'kpi_grid':
+            case "kpi_grid":
                 return (
-                    <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
                         {/* 1. Active Policies */}
                         <Link
                             href={withClientQuery(
-                                '/policies',
+                                "/policies",
                                 selectedClientCode,
                             )}
                             className={kpiCardClass}
@@ -491,7 +491,7 @@ export default function Dashboard({
                         {/* 2. Annual Premiums */}
                         <Link
                             href={withClientQuery(
-                                '/policies',
+                                "/policies",
                                 selectedClientCode,
                             )}
                             className={kpiCardClass}
@@ -518,71 +518,71 @@ export default function Dashboard({
                         </Link>
 
                         {/* 3. Policies Expiring */}
-                        <Link
-                            href={withClientQuery(
-                                '/policies',
-                                selectedClientCode,
-                            )}
-                            className={kpiCardClass}
-                        >
-                            <div className="flex items-center justify-between gap-2">
-                                <div className="flex items-center gap-2.5">
-                                    <span className="flex size-7 items-center justify-center rounded-lg bg-[#c86d51]/12 text-[#c86d51]">
-                                        <Clock className="size-4" />
-                                    </span>
-                                    <span className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
-                                        Policies Expiring
-                                    </span>
-                                </div>
-                                <ArrowUpRight className="size-3.5 text-slate-300 transition-colors group-hover:text-[#114b58]" />
-                            </div>
-                            <div className="mt-3 grid grid-cols-3 gap-2">
-                                <div
-                                    className={cn(
-                                        nestedTileClass,
-                                        'border-rose-200/80 bg-rose-50/85 px-2 py-2 text-center',
-                                    )}
-                                >
-                                    <div className="text-sm font-bold text-rose-700 tabular-nums">
-                                        {kpis.expiring30}
-                                    </div>
-                                    <div className="text-[10.5px] font-medium text-rose-600">
-                                        ≤30d
-                                    </div>
-                                </div>
-                                <div
-                                    className={cn(
-                                        nestedTileClass,
-                                        'border-amber-200/80 bg-orange-50/85 px-2 py-2 text-center',
-                                    )}
-                                >
-                                    <div className="text-sm font-bold text-[#a64b2a] tabular-nums">
-                                        {kpis.expiring60}
-                                    </div>
-                                    <div className="text-[10.5px] font-medium text-[#b55a37]">
-                                        ≤60d
-                                    </div>
-                                </div>
-                                <div
-                                    className={cn(
-                                        nestedTileClass,
-                                        'border-yellow-200/80 bg-amber-50/85 px-2 py-2 text-center',
-                                    )}
-                                >
-                                    <div className="text-sm font-bold text-amber-800 tabular-nums">
-                                        {kpis.expiring90}
-                                    </div>
-                                    <div className="text-[10.5px] font-medium text-amber-700">
-                                        ≤90d
-                                    </div>
-                                </div>
-                            </div>
-                        </Link>
+                        {/* <Link */}
+                        {/*     href={withClientQuery( */}
+                        {/*         '/policies', */}
+                        {/*         selectedClientCode, */}
+                        {/*     )} */}
+                        {/*     className={kpiCardClass} */}
+                        {/* > */}
+                        {/*     <div className="flex items-center justify-between gap-2"> */}
+                        {/*         <div className="flex items-center gap-2.5"> */}
+                        {/*             <span className="flex size-7 items-center justify-center rounded-lg bg-[#c86d51]/12 text-[#c86d51]"> */}
+                        {/*                 <Clock className="size-4" /> */}
+                        {/*             </span> */}
+                        {/*             <span className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase"> */}
+                        {/*                 Policies Expiring */}
+                        {/*             </span> */}
+                        {/*         </div> */}
+                        {/*         <ArrowUpRight className="size-3.5 text-slate-300 transition-colors group-hover:text-[#114b58]" /> */}
+                        {/*     </div> */}
+                        {/*     <div className="mt-3 grid grid-cols-3 gap-2"> */}
+                        {/*         <div */}
+                        {/*             className={cn( */}
+                        {/*                 nestedTileClass, */}
+                        {/*                 'border-rose-200/80 bg-rose-50/85 px-2 py-2 text-center', */}
+                        {/*             )} */}
+                        {/*         > */}
+                        {/*             <div className="text-sm font-bold text-rose-700 tabular-nums"> */}
+                        {/*                 {kpis.expiring30} */}
+                        {/*             </div> */}
+                        {/*             <div className="text-[10.5px] font-medium text-rose-600"> */}
+                        {/*                 ≤30d */}
+                        {/*             </div> */}
+                        {/*         </div> */}
+                        {/*         <div */}
+                        {/*             className={cn( */}
+                        {/*                 nestedTileClass, */}
+                        {/*                 'border-amber-200/80 bg-orange-50/85 px-2 py-2 text-center', */}
+                        {/*             )} */}
+                        {/*         > */}
+                        {/*             <div className="text-sm font-bold text-[#a64b2a] tabular-nums"> */}
+                        {/*                 {kpis.expiring60} */}
+                        {/*             </div> */}
+                        {/*             <div className="text-[10.5px] font-medium text-[#b55a37]"> */}
+                        {/*                 ≤60d */}
+                        {/*             </div> */}
+                        {/*         </div> */}
+                        {/*         <div */}
+                        {/*             className={cn( */}
+                        {/*                 nestedTileClass, */}
+                        {/*                 'border-yellow-200/80 bg-amber-50/85 px-2 py-2 text-center', */}
+                        {/*             )} */}
+                        {/*         > */}
+                        {/*             <div className="text-sm font-bold text-amber-800 tabular-nums"> */}
+                        {/*                 {kpis.expiring90} */}
+                        {/*             </div> */}
+                        {/*             <div className="text-[10.5px] font-medium text-amber-700"> */}
+                        {/*                 ≤90d */}
+                        {/*             </div> */}
+                        {/*         </div> */}
+                        {/*     </div> */}
+                        {/* </Link> */}
 
                         {/* 4. Insured Asset Value */}
                         <Link
                             href={withClientQuery(
-                                '/assets',
+                                "/assets",
                                 selectedClientCode,
                             )}
                             className={kpiCardClass}
@@ -611,7 +611,7 @@ export default function Dashboard({
                                     />
                                 </div>
                                 <p className="truncate text-xs text-slate-500">
-                                    {kpis.insuredPct}% of{' '}
+                                    {kpis.insuredPct}% of{" "}
                                     {formatRM(kpis.recordedAssetValue)} recorded
                                 </p>
                             </div>
@@ -620,7 +620,7 @@ export default function Dashboard({
                         {/* 5. Outstanding Claims */}
                         <Link
                             href={withClientQuery(
-                                '/claims',
+                                "/claims",
                                 selectedClientCode,
                             )}
                             className={kpiCardClass}
@@ -647,89 +647,89 @@ export default function Dashboard({
                             <p className="mt-1 text-xs text-slate-500">
                                 {avgClaimAmount > 0
                                     ? `Avg ${formatRM(avgClaimAmount)} / open claim`
-                                    : 'No open claims'}
+                                    : "No open claims"}
                             </p>
                         </Link>
 
                         {/* 6. Open Risks */}
-                        <Link
-                            href={withClientQuery('/risks', selectedClientCode)}
-                            className={kpiCardClass}
-                        >
-                            <div className="flex items-center justify-between gap-2">
-                                <div className="flex items-center gap-2.5">
-                                    <span className="flex size-7 items-center justify-center rounded-lg bg-rose-500/10 text-rose-600">
-                                        <AlertTriangle className="size-4" />
-                                    </span>
-                                    <span className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
-                                        Open Risks
-                                    </span>
-                                </div>
-                                <ArrowUpRight className="size-3.5 text-slate-300 transition-colors group-hover:text-[#114b58]" />
-                            </div>
-                            <div className="mt-3 grid grid-cols-4 gap-1.5">
-                                <div
-                                    title="Critical / Extreme risk (Score 20–25)"
-                                    className={cn(
-                                        nestedTileClass,
-                                        'border-rose-200/80 bg-rose-50/85 px-1.5 py-2 text-center',
-                                    )}
-                                >
-                                    <div className="text-sm font-bold text-rose-700 tabular-nums">
-                                        {kpis.riskCounts.extreme}
-                                    </div>
-                                    <div className="text-[10px] font-medium text-rose-600">
-                                        Crit
-                                    </div>
-                                </div>
-                                <div
-                                    title="High risk (Score 10–16)"
-                                    className={cn(
-                                        nestedTileClass,
-                                        'border-orange-200/80 bg-orange-50/85 px-1.5 py-2 text-center',
-                                    )}
-                                >
-                                    <div className="text-sm font-bold text-[#a64b2a] tabular-nums">
-                                        {kpis.riskCounts.high}
-                                    </div>
-                                    <div className="text-[10px] font-medium text-[#b55a37]">
-                                        High
-                                    </div>
-                                </div>
-                                <div
-                                    title="Medium risk (Score 5–9)"
-                                    className={cn(
-                                        nestedTileClass,
-                                        'border-amber-200/80 bg-amber-50/85 px-1.5 py-2 text-center',
-                                    )}
-                                >
-                                    <div className="text-sm font-bold text-amber-800 tabular-nums">
-                                        {kpis.riskCounts.medium}
-                                    </div>
-                                    <div className="text-[10px] font-medium text-amber-700">
-                                        Med
-                                    </div>
-                                </div>
-                                <div
-                                    title="Low risk (Score 1–4)"
-                                    className={cn(
-                                        nestedTileClass,
-                                        'border-emerald-200/80 bg-emerald-50/85 px-1.5 py-2 text-center',
-                                    )}
-                                >
-                                    <div className="text-sm font-bold text-emerald-700 tabular-nums">
-                                        {kpis.riskCounts.low}
-                                    </div>
-                                    <div className="text-[10px] font-medium text-emerald-600">
-                                        Low
-                                    </div>
-                                </div>
-                            </div>
-                        </Link>
+                        {/* <Link */}
+                        {/*     href={withClientQuery('/risks', selectedClientCode)} */}
+                        {/*     className={kpiCardClass} */}
+                        {/* > */}
+                        {/*     <div className="flex items-center justify-between gap-2"> */}
+                        {/*         <div className="flex items-center gap-2.5"> */}
+                        {/*             <span className="flex size-7 items-center justify-center rounded-lg bg-rose-500/10 text-rose-600"> */}
+                        {/*                 <AlertTriangle className="size-4" /> */}
+                        {/*             </span> */}
+                        {/*             <span className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase"> */}
+                        {/*                 Open Risks */}
+                        {/*             </span> */}
+                        {/*         </div> */}
+                        {/*         <ArrowUpRight className="size-3.5 text-slate-300 transition-colors group-hover:text-[#114b58]" /> */}
+                        {/*     </div> */}
+                        {/*     <div className="mt-3 grid grid-cols-4 gap-1.5"> */}
+                        {/*         <div */}
+                        {/*             title="Critical / Extreme risk (Score 20–25)" */}
+                        {/*             className={cn( */}
+                        {/*                 nestedTileClass, */}
+                        {/*                 'border-rose-200/80 bg-rose-50/85 px-1.5 py-2 text-center', */}
+                        {/*             )} */}
+                        {/*         > */}
+                        {/*             <div className="text-sm font-bold text-rose-700 tabular-nums"> */}
+                        {/*                 {kpis.riskCounts.extreme} */}
+                        {/*             </div> */}
+                        {/*             <div className="text-[10px] font-medium text-rose-600"> */}
+                        {/*                 Crit */}
+                        {/*             </div> */}
+                        {/*         </div> */}
+                        {/*         <div */}
+                        {/*             title="High risk (Score 10–16)" */}
+                        {/*             className={cn( */}
+                        {/*                 nestedTileClass, */}
+                        {/*                 'border-orange-200/80 bg-orange-50/85 px-1.5 py-2 text-center', */}
+                        {/*             )} */}
+                        {/*         > */}
+                        {/*             <div className="text-sm font-bold text-[#a64b2a] tabular-nums"> */}
+                        {/*                 {kpis.riskCounts.high} */}
+                        {/*             </div> */}
+                        {/*             <div className="text-[10px] font-medium text-[#b55a37]"> */}
+                        {/*                 High */}
+                        {/*             </div> */}
+                        {/*         </div> */}
+                        {/*         <div */}
+                        {/*             title="Medium risk (Score 5–9)" */}
+                        {/*             className={cn( */}
+                        {/*                 nestedTileClass, */}
+                        {/*                 'border-amber-200/80 bg-amber-50/85 px-1.5 py-2 text-center', */}
+                        {/*             )} */}
+                        {/*         > */}
+                        {/*             <div className="text-sm font-bold text-amber-800 tabular-nums"> */}
+                        {/*                 {kpis.riskCounts.medium} */}
+                        {/*             </div> */}
+                        {/*             <div className="text-[10px] font-medium text-amber-700"> */}
+                        {/*                 Med */}
+                        {/*             </div> */}
+                        {/*         </div> */}
+                        {/*         <div */}
+                        {/*             title="Low risk (Score 1–4)" */}
+                        {/*             className={cn( */}
+                        {/*                 nestedTileClass, */}
+                        {/*                 'border-emerald-200/80 bg-emerald-50/85 px-1.5 py-2 text-center', */}
+                        {/*             )} */}
+                        {/*         > */}
+                        {/*             <div className="text-sm font-bold text-emerald-700 tabular-nums"> */}
+                        {/*                 {kpis.riskCounts.low} */}
+                        {/*             </div> */}
+                        {/*             <div className="text-[10px] font-medium text-emerald-600"> */}
+                        {/*                 Low */}
+                        {/*             </div> */}
+                        {/*         </div> */}
+                        {/*     </div> */}
+                        {/* </Link> */}
                     </div>
                 );
 
-            case 'action_required':
+            case "action_required":
                 return (
                     <div className="flex h-full flex-col">
                         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -756,8 +756,8 @@ export default function Dashboard({
                                 )}
                             </div>
                             <span className="text-xs text-slate-400">
-                                {actionItems.length}{' '}
-                                {actionItems.length === 1 ? 'item' : 'items'}
+                                {actionItems.length}{" "}
+                                {actionItems.length === 1 ? "item" : "items"}
                             </span>
                         </div>
 
@@ -778,22 +778,22 @@ export default function Dashboard({
                                             selectedClientCode,
                                         )}
                                         className={cn(
-                                            'flex items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 transition',
+                                            "flex items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 transition",
                                             item.isOverdue
-                                                ? 'border-rose-200/85 bg-rose-50/75 hover:border-rose-300 hover:bg-rose-50'
-                                                : 'border-slate-200/70 bg-white/80 hover:border-[#114b58]/30 hover:bg-white',
+                                                ? "border-rose-200/85 bg-rose-50/75 hover:border-rose-300 hover:bg-rose-50"
+                                                : "border-slate-200/70 bg-white/80 hover:border-[#114b58]/30 hover:bg-white",
                                         )}
                                     >
                                         <div className="flex min-w-0 items-center gap-2.5">
                                             <span
                                                 className={cn(
-                                                    'size-2 shrink-0 rounded-full',
+                                                    "size-2 shrink-0 rounded-full",
                                                     item.isOverdue
-                                                        ? 'bg-rose-600'
+                                                        ? "bg-rose-600"
                                                         : item.priority ===
-                                                            'critical'
-                                                          ? 'bg-[#c86d51]'
-                                                          : 'bg-amber-500',
+                                                            "critical"
+                                                          ? "bg-[#c86d51]"
+                                                          : "bg-amber-500",
                                                 )}
                                             />
                                             <div className="min-w-0">
@@ -810,10 +810,10 @@ export default function Dashboard({
                                                 <Badge
                                                     variant="outline"
                                                     className={cn(
-                                                        'text-[10.5px] font-medium',
+                                                        "text-[10.5px] font-medium",
                                                         item.isOverdue
-                                                            ? 'border-rose-200 bg-rose-100/90 text-rose-800'
-                                                            : 'border-amber-200/80 bg-amber-50/90 text-amber-800',
+                                                            ? "border-rose-200 bg-rose-100/90 text-rose-800"
+                                                            : "border-amber-200/80 bg-amber-50/90 text-amber-800",
                                                     )}
                                                 >
                                                     {item.timingLabel}
@@ -833,7 +833,7 @@ export default function Dashboard({
                     </div>
                 );
 
-            case 'renewal_calendar':
+            case "renewal_calendar":
                 return (
                     <div className="flex h-full flex-col">
                         <div className="flex items-start gap-2.5">
@@ -894,7 +894,7 @@ export default function Dashboard({
                                     className="h-7 rounded-lg bg-white/80 px-2.5 text-[11px]"
                                     onClick={() => {
                                         const [y, m, d] = todayIso
-                                            .split('-')
+                                            .split("-")
                                             .map(Number);
                                         setCalendarDate(new Date(y, m - 1, d));
                                     }}
@@ -940,31 +940,31 @@ export default function Dashboard({
                                                           (e) =>
                                                               `${e.policyNumber} (${e.clientName})`,
                                                       )
-                                                      .join(', ')
+                                                      .join(", ")
                                                 : undefined
                                         }
                                         className={cn(
-                                            'relative flex h-7 items-center justify-center rounded-lg text-xs tabular-nums transition',
+                                            "relative flex h-7 items-center justify-center rounded-lg text-xs tabular-nums transition",
                                             isToday &&
-                                                'border border-[#114b58] bg-[#114b58]/8 font-semibold text-[#114b58]',
+                                                "border border-[#114b58] bg-[#114b58]/8 font-semibold text-[#114b58]",
                                             !isToday &&
                                                 dayEvents.length > 0 &&
                                                 (hasUrgent
-                                                    ? 'bg-rose-50 font-semibold text-rose-700'
-                                                    : 'bg-[#114b58]/10 font-semibold text-[#114b58]'),
+                                                    ? "bg-rose-50 font-semibold text-rose-700"
+                                                    : "bg-[#114b58]/10 font-semibold text-[#114b58]"),
                                             !isToday &&
                                                 dayEvents.length === 0 &&
-                                                'text-slate-700 hover:bg-slate-100/70',
+                                                "text-slate-700 hover:bg-slate-100/70",
                                         )}
                                     >
                                         {cell.day}
                                         {dayEvents.length > 0 && (
                                             <span
                                                 className={cn(
-                                                    'absolute bottom-0.5 size-1 rounded-full',
+                                                    "absolute bottom-0.5 size-1 rounded-full",
                                                     hasUrgent
-                                                        ? 'bg-rose-600'
-                                                        : 'bg-[#114b58]',
+                                                        ? "bg-rose-600"
+                                                        : "bg-[#114b58]",
                                                 )}
                                             />
                                         )}
@@ -984,7 +984,7 @@ export default function Dashboard({
                                             className="flex items-center justify-between gap-2"
                                         >
                                             <span className="truncate font-medium text-slate-700">
-                                                {p.policyNumber} ·{' '}
+                                                {p.policyNumber} ·{" "}
                                                 {p.clientName}
                                             </span>
                                             <span className="shrink-0 text-[10.5px] text-rose-600">
@@ -998,7 +998,7 @@ export default function Dashboard({
                     </div>
                 );
 
-            case 'risk_heat_map':
+            case "risk_heat_map":
                 return (
                     <div>
                         <div className="mb-3 flex items-center justify-between gap-2">
@@ -1029,7 +1029,7 @@ export default function Dashboard({
                     </div>
                 );
 
-            case 'renewal_pipeline':
+            case "renewal_pipeline":
                 return (
                     <div className="flex h-full flex-col justify-between">
                         <div className="flex items-center justify-between gap-2">
@@ -1075,7 +1075,7 @@ export default function Dashboard({
                                             }
                                             onClick={() => {
                                                 const [y, m] = month.key
-                                                    .split('-')
+                                                    .split("-")
                                                     .map(Number);
                                                 setCalendarDate(
                                                     new Date(y, m - 1, 1),
@@ -1092,14 +1092,14 @@ export default function Dashboard({
                                             <div
                                                 style={{ height: `${pct}%` }}
                                                 className={cn(
-                                                    'w-full max-w-[26px] rounded-t-md transition-all',
+                                                    "w-full max-w-[26px] rounded-t-md transition-all",
                                                     month.premium > 0
                                                         ? month.isCurrent
-                                                            ? 'bg-[#c86d51] group-hover:bg-[#b55a3e]'
-                                                            : 'bg-[#114b58] group-hover:bg-[#0d3a44]'
+                                                            ? "bg-[#c86d51] group-hover:bg-[#b55a3e]"
+                                                            : "bg-[#114b58] group-hover:bg-[#0d3a44]"
                                                         : month.isCurrent
-                                                          ? 'h-1 bg-[#c86d51]/80'
-                                                          : 'h-1 bg-slate-300/80',
+                                                          ? "h-1 bg-[#c86d51]/80"
+                                                          : "h-1 bg-slate-300/80",
                                                 )}
                                             />
                                         </button>
@@ -1115,7 +1115,7 @@ export default function Dashboard({
                     </div>
                 );
 
-            case 'annual_premium_class':
+            case "annual_premium_class":
                 return (
                     <div>
                         <div className="flex items-center justify-between gap-2">
@@ -1174,7 +1174,7 @@ export default function Dashboard({
                     </div>
                 );
 
-            case 'premium_payments':
+            case "premium_payments":
                 return (
                     <div>
                         <div className="flex items-center justify-between gap-2">
@@ -1222,7 +1222,7 @@ export default function Dashboard({
                     </div>
                 );
 
-            case 'claims_by_status':
+            case "claims_by_status":
                 return (
                     <div>
                         <div className="flex items-center justify-between gap-2">
@@ -1266,7 +1266,7 @@ export default function Dashboard({
                     </div>
                 );
 
-            case 'renewals_60_days':
+            case "renewals_60_days":
                 return (
                     <div>
                         <div className="mb-3 flex items-center justify-between">
@@ -1287,7 +1287,7 @@ export default function Dashboard({
                                     <Link
                                         key={r.id}
                                         href={withClientQuery(
-                                            '/policies',
+                                            "/policies",
                                             selectedClientCode,
                                         )}
                                         className="flex items-center justify-between rounded-xl border border-slate-200/70 bg-white/80 px-3 py-2 text-xs transition hover:border-[#114b58]/30"
@@ -1310,7 +1310,7 @@ export default function Dashboard({
                     </div>
                 );
 
-            case 'recent_declarations':
+            case "recent_declarations":
                 return (
                     <div>
                         <div className="mb-3 flex items-center justify-between">
@@ -1319,7 +1319,7 @@ export default function Dashboard({
                             </h3>
                             <Link
                                 href={withClientQuery(
-                                    '/declarations',
+                                    "/declarations",
                                     selectedClientCode,
                                 )}
                                 className="text-[11px] font-medium text-[#114b58] hover:underline"
@@ -1341,13 +1341,13 @@ export default function Dashboard({
                                         <div className="min-w-0 truncate">
                                             <span className="font-semibold text-slate-900">
                                                 {d.record_reference}
-                                            </span>{' '}
+                                            </span>{" "}
                                             <span className="text-slate-500">
                                                 · {d.module} ({d.action})
                                             </span>
                                         </div>
                                         <span className="shrink-0 text-[11px] text-slate-500">
-                                            {d.declarant_name} ·{' '}
+                                            {d.declarant_name} ·{" "}
                                             {formatShortDate(
                                                 d.declaration_date,
                                             )}
@@ -1390,16 +1390,16 @@ export default function Dashboard({
                         {overduePaymentsCount > 0 && (
                             <Link
                                 href={withClientQuery(
-                                    '/payments',
+                                    "/payments",
                                     selectedClientCode,
                                 )}
                                 className="inline-flex h-7 items-center gap-1.5 rounded-full border border-rose-200/90 bg-rose-50/90 px-3 text-xs font-medium text-rose-700 transition hover:bg-rose-100/80"
                             >
                                 <span className="size-1.5 rounded-full bg-rose-500" />
-                                {overduePaymentsCount}{' '}
+                                {overduePaymentsCount}{" "}
                                 {overduePaymentsCount === 1
-                                    ? 'payment'
-                                    : 'payments'}{' '}
+                                    ? "payment"
+                                    : "payments"}{" "}
                                 overdue
                             </Link>
                         )}
@@ -1407,14 +1407,14 @@ export default function Dashboard({
                         {nearestRenewalDays !== null && (
                             <Link
                                 href={withClientQuery(
-                                    '/policies',
+                                    "/policies",
                                     selectedClientCode,
                                 )}
                                 className="inline-flex h-7 items-center gap-1.5 rounded-full border border-amber-200/80 bg-amber-50/90 px-3 text-xs font-medium text-amber-800 transition hover:bg-amber-100/80"
                             >
                                 <span className="size-1.5 rounded-full bg-[#c86d51]" />
                                 {nearestRenewalDays === 0
-                                    ? 'Renewal due today'
+                                    ? "Renewal due today"
                                     : `Next renewal in ${nearestRenewalDays}d`}
                             </Link>
                         )}
@@ -1430,13 +1430,13 @@ export default function Dashboard({
                         <Button
                             type="button"
                             size="sm"
-                            variant={customizing ? 'default' : 'outline'}
+                            variant={customizing ? "default" : "outline"}
                             onClick={() => setCustomizing((v) => !v)}
                             className={cn(
-                                'h-7 rounded-full px-3 text-xs',
+                                "h-7 rounded-full px-3 text-xs",
                                 customizing
-                                    ? 'bg-[#114b58] text-white hover:bg-[#0d3a44]'
-                                    : 'border-slate-200/90 bg-white/85 text-slate-700 hover:bg-white',
+                                    ? "bg-[#114b58] text-white hover:bg-[#0d3a44]"
+                                    : "border-slate-200/90 bg-white/85 text-slate-700 hover:bg-white",
                             )}
                         >
                             {customizing ? (
@@ -1455,7 +1455,7 @@ export default function Dashboard({
                 </section>
 
                 {/* Customization Bar */}
-                {(customizing || activeTab !== 'dashboard_overview') && (
+                {(customizing || activeTab !== "dashboard_overview") && (
                     <section className="glass-card flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-2.5">
                         <Tabs
                             value={activeTab}
@@ -1547,11 +1547,11 @@ export default function Dashboard({
                         <p className="text-slate-600">
                             <strong className="text-slate-900">
                                 Workspace customization:
-                            </strong>{' '}
+                            </strong>{" "}
                             Drag any panel by its grip handle (or use arrows) to
                             reorder, resize its width, swap its content, or add
-                            panels like <em>Renewals (60 days)</em> and{' '}
-                            <em>Recent declarations</em>, then click{' '}
+                            panels like <em>Renewals (60 days)</em> and{" "}
+                            <em>Recent declarations</em>, then click{" "}
                             <strong>Save layout</strong>.
                         </p>
                         <Button
@@ -1571,7 +1571,7 @@ export default function Dashboard({
                     {visiblePanels.map((panel, index) => {
                         const isMax = maximizedId === panel.id;
                         const isTransparentGroup =
-                            panel.type === 'kpi_grid' && !customizing && !isMax;
+                            panel.type === "kpi_grid" && !customizing && !isMax;
 
                         return (
                             <div
@@ -1584,15 +1584,15 @@ export default function Dashboard({
                                 onDrop={() => handleDropOnPanel(panel.id)}
                                 onDragEnd={() => setDraggedId(null)}
                                 className={cn(
-                                    'col-span-1 transition-all',
+                                    "col-span-1 transition-all",
                                     isMax
-                                        ? 'lg:col-span-12'
+                                        ? "lg:col-span-12"
                                         : SPAN_CLASS_MAP[panel.span],
                                     !isTransparentGroup &&
-                                        'glass-card rounded-2xl p-4',
+                                        "glass-card rounded-2xl p-4",
                                     customizing &&
-                                        'ring-1 ring-[#114b58]/25 ring-offset-1',
-                                    draggedId === panel.id && 'opacity-60',
+                                        "ring-1 ring-[#114b58]/25 ring-offset-1",
+                                    draggedId === panel.id && "opacity-60",
                                 )}
                             >
                                 {customizing && (
@@ -1719,8 +1719,8 @@ export default function Dashboard({
                                                 }
                                                 title={
                                                     isMax
-                                                        ? 'Restore'
-                                                        : 'Maximize'
+                                                        ? "Restore"
+                                                        : "Maximize"
                                                 }
                                             >
                                                 {isMax ? (

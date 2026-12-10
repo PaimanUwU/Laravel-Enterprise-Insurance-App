@@ -53,11 +53,11 @@ export const PINNED_NAV_ITEMS: AlfaNavItem[] = [
         keywords: 'email gmail messages unread triage',
     },
     {
-        title: 'Assistant',
+        title: 'Swarif',
         href: '/assistant',
         icon: MessageSquare,
         shortcut: 'G A',
-        keywords: 'ai chat assistant conversation history ask',
+        keywords: 'ai chat swarif conversation history ask',
     },
 ];
 
@@ -65,14 +65,7 @@ export const SCROLLABLE_NAV_GROUPS: AlfaNavGroup[] = [
     {
         label: 'MODULES',
         items: [
-            {
-                title: 'Client Directory',
-                href: '/clients',
-                icon: Users,
-                shortcut: 'G C',
-                badgeKey: 'clients',
-                keywords: 'companies corporate sme soc',
-            },
+
             {
                 title: 'Policy Register',
                 href: '/policies',
@@ -136,29 +129,7 @@ export const SCROLLABLE_NAV_GROUPS: AlfaNavGroup[] = [
             },
         ],
     },
-    {
-        label: 'EMAIL',
-        items: [
-            {
-                title: 'Client Emails',
-                href: '/client-emails',
-                icon: Mail,
-                keywords: 'reminders sent replies bounced automatic',
-            },
-            {
-                title: 'Client Email Addresses',
-                href: '/client-email-addresses',
-                icon: AtSign,
-                keywords: 'domains registered addresses unknown senders',
-            },
-            {
-                title: 'Stakeholder Directory',
-                href: '/stakeholders',
-                icon: Contact,
-                keywords: 'clients brokers insurers internal contacts',
-            },
-        ],
-    },
+
     {
         label: 'FINANCE & COMPLIANCE',
         items: [

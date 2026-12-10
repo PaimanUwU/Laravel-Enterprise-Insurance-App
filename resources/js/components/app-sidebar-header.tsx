@@ -75,33 +75,33 @@ export function AppSidebarHeader({
                     <span>Live · synced</span>
                 </Link>
 
-                <div className="flex items-center gap-2">
-                    <span className="hidden text-[10px] font-semibold tracking-wider text-slate-400 uppercase sm:inline">
-                        CLIENT
-                    </span>
-                    <Select
-                        value={selectedClientCode}
-                        onValueChange={handleClientScopeChange}
-                    >
-                        <SelectTrigger
-                            size="sm"
-                            aria-label="Client scope switcher"
-                            className="h-8 max-w-[260px] min-w-[195px] rounded-lg border-slate-200/85 bg-white/85 text-xs font-medium text-slate-700 shadow-2xs dark:border-white/15 dark:bg-white/10 dark:text-slate-200"
-                        >
-                            <SelectValue placeholder="All clients – consultant view" />
-                        </SelectTrigger>
-                        <SelectContent align="end">
-                            <SelectItem value="all">
-                                All clients – consultant view
-                            </SelectItem>
-                            {clients.map((client) => (
-                                <SelectItem key={client.id} value={client.code}>
-                                    {client.code} · {client.name}
-                                </SelectItem>
-                            ))}
-                        </SelectContent>
-                    </Select>
-                </div>
+                {/* <div className="flex items-center gap-2"> */}
+                {/*     <span className="hidden text-[10px] font-semibold tracking-wider text-slate-400 uppercase sm:inline"> */}
+                {/*         CLIENT */}
+                {/*     </span> */}
+                {/*     <Select */}
+                {/*         value={selectedClientCode} */}
+                {/*         onValueChange={handleClientScopeChange} */}
+                {/*     > */}
+                {/*         <SelectTrigger */}
+                {/*             size="sm" */}
+                {/*             aria-label="Client scope switcher" */}
+                {/*             className="h-8 max-w-[260px] min-w-[195px] rounded-lg border-slate-200/85 bg-white/85 text-xs font-medium text-slate-700 shadow-2xs dark:border-white/15 dark:bg-white/10 dark:text-slate-200" */}
+                {/*         > */}
+                {/*             <SelectValue placeholder="All clients – consultant view" /> */}
+                {/*         </SelectTrigger> */}
+                {/*         <SelectContent align="end"> */}
+                {/*             <SelectItem value="all"> */}
+                {/*                 All clients – consultant view */}
+                {/*             </SelectItem> */}
+                {/*             {clients.map((client) => ( */}
+                {/*                 <SelectItem key={client.id} value={client.code}> */}
+                {/*                     {client.code} · {client.name} */}
+                {/*                 </SelectItem> */}
+                {/*             ))} */}
+                {/*         </SelectContent> */}
+                {/*     </Select> */}
+                {/* </div> */}
             </div>
         </header>
     );

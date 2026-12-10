@@ -21,7 +21,7 @@ export function AlfaFloatingControls({
     const [expanded, setExpanded] = React.useState(false);
     const [promptText, setPromptText] = React.useState('');
 
-    // Listen for ⌘J / Ctrl+J to toggle Ask Alfa AI bar (distinct from ⌘K Quick Search)
+    // Listen for ⌘J / Ctrl+J to toggle Ask Swarif bar (distinct from ⌘K Quick Search)
     React.useEffect(() => {
         const onKeyDown = (event: KeyboardEvent) => {
             if (
@@ -107,7 +107,7 @@ export function AlfaFloatingControls({
                     className="glass-pill pointer-events-auto flex h-9 cursor-pointer items-center gap-2 rounded-full px-4 text-xs font-medium text-slate-700 transition-all hover:scale-[1.01] hover:text-slate-950"
                 >
                     <Sparkles className="size-3.5 text-[#114b58]" />
-                    <span>Ask Alfa AI</span>
+                    <span>Ask Swarif</span>
                     <kbd className="rounded border border-slate-200/90 bg-slate-100/90 px-1.5 py-0.5 text-[10px] font-medium text-slate-500">
                         ⌘J
                     </kbd>

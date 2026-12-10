@@ -114,7 +114,7 @@ export function CommandPaletteDialog({
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="max-w-xl gap-0 overflow-hidden border-slate-200/80 p-0 shadow-2xl text-slate-900 dark:text-slate-100">
                 <DialogHeader className="sr-only">
-                    <DialogTitle>Search or ask Alfa AI</DialogTitle>
+                    <DialogTitle>Search or ask Swarif</DialogTitle>
                     <DialogDescription>
                         Quickly navigate pages, switch client scope, or query
                         portfolio records.
@@ -132,7 +132,7 @@ export function CommandPaletteDialog({
                                 navigateTo(matchedPages[0].href);
                             }
                         }}
-                        placeholder="Find a client, open a page, or ask Alfa AI..."
+                        placeholder="Find a client, open a page, or ask Swarif..."
                         className="h-8 border-0 bg-transparent px-0 text-sm shadow-none focus-visible:ring-0"
                     />
                     <kbd className="rounded border border-slate-200 bg-slate-100 px-1.5 py-0.5 text-[10px] -translate-x-[3em] font-medium text-slate-500">
@@ -145,7 +145,7 @@ export function CommandPaletteDialog({
                         <div className="rounded-xl border border-[#114b58]/15 bg-[#114b58]/5 p-2.5">
                             <div className="mb-1 flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-[#114b58] uppercase">
                                 <Sparkles className="size-3" />
-                                Alfa AI Assistant
+                                Swarif Assistant
                             </div>
                             <button
                                 type="button"
@@ -363,11 +363,11 @@ export function KeyboardGuideDialog({
 }) {
     const shortcuts = [
         { keys: ["⌘", "K"], label: "Quick search & jump to page or client" },
-        { keys: ["⌘", "J"], label: "Toggle floating Ask Alfa AI bar" },
+        { keys: ["⌘", "J"], label: "Toggle floating Ask Swarif bar" },
         { keys: ["⌘", "B"], label: "Collapse or expand navigation sidebar" },
         { keys: ["G", "D"], label: "Go to Dashboard" },
         { keys: ["G", "I"], label: "Go to Email Inbox" },
-        { keys: ["G", "A"], label: "Go to Assistant" },
+        { keys: ["G", "A"], label: "Go to Swarif" },
         { keys: ["G", "C"], label: "Go to Client Directory" },
         { keys: ["G", "P"], label: "Go to Policy Register" },
         { keys: ["G", "R"], label: "Go to Risk Register" },

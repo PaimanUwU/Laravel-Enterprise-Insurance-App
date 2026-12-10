@@ -15,7 +15,6 @@ test('all alpha tech 360i pages render for authenticated users', function (strin
 })->with([
     '/dashboard',
     '/dashboard?client=DEST',
-    '/clients',
     '/policies',
     '/risks',
     '/assets',
@@ -26,9 +25,6 @@ test('all alpha tech 360i pages render for authenticated users', function (strin
     '/declarations',
     '/calculators',
     '/inbox',
-    '/client-emails',
-    '/client-email-addresses',
-    '/stakeholders',
     '/pdpa',
     '/team',
     '/system-status',

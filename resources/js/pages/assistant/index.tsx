@@ -290,10 +290,10 @@ export default function Assistant({
                                     {activeConversation?.title ??
                                         'New Assistant Conversation'}
                                 </h2>
-                                <p className="text-[11px] text-slate-500">
-                                    Alfa AI · Live portfolio context without
-                                    exposing encrypted NRIC data
-                                </p>
+                                 <p className="text-[11px] text-slate-500">
+                                     Swarif · Live portfolio context without
+                                     exposing encrypted NRIC data
+                                 </p>
                             </div>
                         </div>
 
@@ -316,9 +316,9 @@ export default function Assistant({
                                 <span className="flex size-11 items-center justify-center rounded-2xl bg-[#114b58]/10 text-[#114b58]">
                                     <Sparkles className="size-5" />
                                 </span>
-                                <h3 className="mt-3 text-sm font-semibold text-slate-900">
-                                    Ask Alfa Assistant
-                                </h3>
+                                 <h3 className="mt-3 text-sm font-semibold text-slate-900">
+                                     Ask Swarif
+                                 </h3>
                                 <p className="mt-1 text-xs text-slate-500">
                                     Query live policy renewals, open risks,
                                     unpaid premiums, claims, or PDPA compliance
@@ -457,7 +457,7 @@ export default function Assistant({
                                         sendMessage(form.data.message);
                                     }
                                 }}
-                                placeholder="Message Alfa Assistant about policies, risks, claims, or clients..."
+                                 placeholder="Message Swarif about policies, risks, claims, or clients..."
                                 className="max-h-32 min-h-[36px] flex-1 resize-none bg-transparent px-2.5 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none"
                             />
                             <Button

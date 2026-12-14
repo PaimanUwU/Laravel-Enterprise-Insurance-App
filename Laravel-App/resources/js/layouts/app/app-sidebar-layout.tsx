@@ -75,7 +75,7 @@ export default function AppSidebarLayout({
                     d: '/dashboard',
                     i: '/inbox',
                     a: '/assistant',
-                    c: '/clients',
+                    c: '/businesses',
                     p: '/policies',
                     r: '/risks',
                 };

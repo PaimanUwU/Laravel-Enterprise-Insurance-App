@@ -10,6 +10,7 @@ use App\Models\Claim;
 use App\Models\Client;
 use App\Models\ClientEmail;
 use App\Models\ClientEmailAddress;
+use App\Models\Document;
 use App\Models\EbBilling;
 use App\Models\EbClaim;
 use App\Models\EbMember;
@@ -34,8 +35,11 @@ use App\Models\WorkspaceLayout;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AlphaTechController extends Controller
 {
@@ -431,6 +435,228 @@ class AlphaTechController extends Controller
         ]);
 
         return back()->with('toast', ['type' => 'success', 'message' => 'Client added to directory.']);
+    }
+
+    public function businesses(Request $request): Response
+    {
+        $selectedClient = $this->resolveSelectedClient($request);
+
+        $groupRoot = $selectedClient?->parentClient ?? $selectedClient;
+
+        if (! $groupRoot) {
+            $groupRoot = Client::query()
+                ->where('is_group', true)
+                ->orderBy('name')
+                ->first()
+                ?? Client::query()->orderBy('name')->first();
+        }
+
+        $companies = Client::query()
+            ->with(['accountManager:id,name', 'parentClient:id,code,name'])
+            ->withCount([
+                'policies as active_policies_count' => fn ($q) => $q->whereIn('status', ['active', 'pending_renewal']),
+                'claims as open_claims_count' => fn ($q) => $q->where('is_closed', false),
+            ])
+            ->when($groupRoot, fn ($q) => $q->where(
+                fn ($sub) => $sub->where('id', $groupRoot->id)
+                    ->orWhere('parent_client_id', $groupRoot->id)
+            ))
+            ->orderBy('name')
+            ->get()
+            ->sortBy(fn (Client $client) => $client->id === $groupRoot?->id ? 0 : 1)
+            ->values()
+            ->map(fn (Client $client) => [
+                'id' => $client->id,
+                'code' => $client->code,
+                'name' => $client->name,
+                'client_type' => $client->client_type,
+                'status' => $client->status,
+                'industry' => $client->industry,
+                'is_group' => $client->is_group,
+                'relationship' => $this->businessRelationship($client),
+                'parent_company' => $client->parentClient?->name,
+                'account_manager' => $client->accountManager?->name,
+                'active_policies_count' => $client->active_policies_count,
+                'open_claims_count' => $client->open_claims_count,
+            ]);
+
+        return Inertia::render('businesses/index', [
+            'companies' => $companies,
+            'group' => [
+                'name' => $groupRoot ? $this->businessGroupName($groupRoot) : 'Businesses',
+                'parent_company' => $groupRoot?->name,
+                'count' => $companies->count(),
+            ],
+            'parents' => Client::query()
+                ->where('is_group', true)
+                ->orWhereNull('parent_client_id')
+                ->orderBy('name')
+                ->get(['id', 'code', 'name']),
+            'default_parent_id' => $groupRoot?->id,
+        ]);
+    }
+
+    public function storeBusiness(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'registration_no' => ['required', 'string', 'max:64'],
+            'parent_client_id' => ['required', 'exists:clients,id'],
+            'industry' => ['required', 'string', 'max:255'],
+            'address' => ['required', 'string', 'max:1000'],
+            'person_in_charge' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255'],
+            'phone' => ['required', 'string', 'max:64'],
+        ]);
+
+        $client = Client::query()->create([
+            ...$validated,
+            'code' => $this->generateClientCode($validated['name']),
+            'client_type' => 'corporate',
+            'status' => 'new_client',
+            'is_group' => false,
+            'alfa_account_manager_id' => $request->user()->id,
+        ]);
+
+        return back()->with('toast', [
+            'type' => 'success',
+            'message' => $client->name.' registered under the group.',
+        ]);
+    }
+
+    protected function generateClientCode(string $name): string
+    {
+        $base = Str::of($name)
+            ->replaceMatches('/\b(BERHAD|BHD|SDN|SENDIRIAN)\b/i', '')
+            ->squish()
+            ->slug('-')
+            ->upper()
+            ->limit(24, '')
+            ->toString();
+
+        $base = $base === '' ? 'BUSINESS' : $base;
+        $code = $base;
+        $suffix = 2;
+
+        while (Client::withTrashed()->where('code', $code)->exists()) {
+            $code = $base.'-'.$suffix;
+            $suffix++;
+        }
+
+        return $code;
+    }
+
+    public function businessDetails(Client $client): Response
+    {
+        $client->load(['accountManager:id,name', 'parentClient:id,code,name']);
+        $client->loadCount([
+            'policies as active_policies_count' => fn ($q) => $q->whereIn('status', ['active', 'pending_renewal']),
+            'claims as open_claims_count' => fn ($q) => $q->where('is_closed', false),
+        ]);
+
+        $groupRoot = $client->parentClient ?? $client;
+
+        $documents = Document::query()
+            ->with('uploader:id,name')
+            ->where('client_id', $client->id)
+            ->latest()
+            ->get()
+            ->map(fn (Document $document) => [
+                'id' => $document->id,
+                'title' => $document->title,
+                'file_name' => $document->file_name,
+                'mime_type' => $document->mime_type,
+                'file_size' => $document->file_size,
+                'category' => $document->category,
+                'uploaded_by' => $document->uploader?->name,
+                'uploaded_at' => $document->created_at?->format('d M Y'),
+                'available' => Storage::disk('local')->exists($document->file_path),
+            ]);
+
+        return Inertia::render('businesses/show', [
+            'business' => [
+                'id' => $client->id,
+                'code' => $client->code,
+                'name' => $client->name,
+                'client_type' => $client->client_type,
+                'status' => $client->status,
+                'is_group' => $client->is_group,
+                'registration_no' => $client->registration_no,
+                'industry' => $client->industry,
+                'person_in_charge' => $client->person_in_charge,
+                'phone' => $client->phone,
+                'email' => $client->email,
+                'address' => $client->address,
+                'state' => $client->state,
+                'notes' => $client->notes,
+                'relationship' => $this->businessRelationship($client),
+                'parent_company' => $client->parentClient?->name,
+                'group_name' => $this->businessGroupName($groupRoot),
+                'account_manager' => $client->accountManager?->name,
+                'active_policies_count' => $client->active_policies_count,
+                'open_claims_count' => $client->open_claims_count,
+            ],
+            'documents' => $documents,
+        ]);
+    }
+
+    public function storeBusinessDocument(Request $request, Client $client): RedirectResponse
+    {
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'file' => ['required', 'file', 'max:20480'],
+        ]);
+
+        $file = $validated['file'];
+        $path = $file->store('business-documents/'.$client->code, 'local');
+
+        Document::query()->create([
+            'client_id' => $client->id,
+            'documentable_type' => Client::class,
+            'documentable_id' => $client->id,
+            'category' => 'business_document',
+            'title' => $validated['title'],
+            'file_name' => $file->getClientOriginalName(),
+            'file_path' => $path,
+            'mime_type' => $file->getClientMimeType(),
+            'file_size' => $file->getSize() ?? 0,
+            'visible_to_hr' => false,
+            'storage_provider' => 'local',
+            'uploaded_by' => $request->user()->id,
+        ]);
+
+        return back()->with('toast', ['type' => 'success', 'message' => 'Document stored for '.$client->name.'.']);
+    }
+
+    public function downloadBusinessDocument(Request $request, Document $document): StreamedResponse
+    {
+        $disk = Storage::disk('local');
+
+        abort_unless($disk->exists($document->file_path), 404);
+
+        return $request->boolean('inline')
+            ? $disk->response($document->file_path, $document->file_name)
+            : $disk->download($document->file_path, $document->file_name);
+    }
+
+    protected function businessRelationship(Client $client): string
+    {
+        if ($client->is_group) {
+            return 'Parent company';
+        }
+
+        return $client->parent_client_id ? 'Subsidiary' : 'Direct client';
+    }
+
+    protected function businessGroupName(Client $client): string
+    {
+        $name = Str::of($client->name)
+            ->replaceMatches('/\b(BERHAD|BHD|SDN\.?|SENDIRIAN)\b/i', '')
+            ->squish()
+            ->title()
+            ->toString();
+
+        return $name === '' ? $client->name : $name.' Group';
     }
 
     public function policies(Request $request): Response
@@ -1138,7 +1364,7 @@ class AlphaTechController extends Controller
                 "Here is the live snapshot for {$scopeLabel}:",
                 "• Portfolio clients: {$clientCount}",
                 "• Active policies: {$activePolicies->count()} (RM ".number_format((float) $activePolicies->sum('annual_premium'), 0).' annual premium)',
-                "• Insured asset value: RM ".number_format($assetsValue, 0),
+                '• Insured asset value: RM '.number_format($assetsValue, 0),
                 "• Open claims: {$claims->count()} · Open risks: {$risks->count()}",
                 'Ask me specifically about renewals, risks, claims, unpaid premiums, or PDPA compliance.',
             ]),

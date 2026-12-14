@@ -368,7 +368,7 @@ export function KeyboardGuideDialog({
         { keys: ["G", "D"], label: "Go to Dashboard" },
         { keys: ["G", "I"], label: "Go to Email Inbox" },
         { keys: ["G", "A"], label: "Go to Swarif" },
-        { keys: ["G", "C"], label: "Go to Client Directory" },
+        { keys: ["G", "C"], label: "Go to Businesses" },
         { keys: ["G", "P"], label: "Go to Policy Register" },
         { keys: ["G", "R"], label: "Go to Risk Register" },
         { keys: ["?"], label: "Open keyboard navigation guide" },

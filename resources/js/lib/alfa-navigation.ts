@@ -2,23 +2,20 @@ import type { LucideIcon } from 'lucide-react';
 import {
     Activity,
     AlertTriangle,
-    AtSign,
     BarChart3,
+    Briefcase,
     Building2,
     Calculator,
     ClipboardCheck,
-    Contact,
     CreditCard,
     FileText,
     HeartHandshake,
     Inbox,
     LayoutGrid,
-    Mail,
     MessageSquare,
     ShieldAlert,
     ShieldCheck,
     UserCog,
-    Users,
 } from 'lucide-react';
 
 export type AlfaNavItem = {
@@ -45,6 +42,14 @@ export const PINNED_NAV_ITEMS: AlfaNavItem[] = [
             'overview workspace panels kpi metrics calendar heat map renewal customize',
     },
     {
+        title: 'Businesses',
+        href: '/businesses',
+        icon: Briefcase,
+        shortcut: 'G C',
+        badgeKey: 'clients',
+        keywords: 'clients companies businesses directory details documents',
+    },
+    {
         title: 'Inbox',
         href: '/inbox',
         icon: Inbox,
@@ -65,7 +70,6 @@ export const SCROLLABLE_NAV_GROUPS: AlfaNavGroup[] = [
     {
         label: 'MODULES',
         items: [
-
             {
                 title: 'Policy Register',
                 href: '/policies',

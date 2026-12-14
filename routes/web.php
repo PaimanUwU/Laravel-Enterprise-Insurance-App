@@ -10,7 +10,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('dashboard/layout', [AlphaTechController::class, 'saveDashboardLayout'])->name('dashboard.layout');
     Route::redirect('workspace', '/dashboard')->name('workspace');
 
-
+    Route::get('businesses', [AlphaTechController::class, 'businesses'])->name('businesses.index');
+    Route::post('businesses', [AlphaTechController::class, 'storeBusiness'])->name('businesses.store');
+    Route::get('businesses/documents/{document}', [AlphaTechController::class, 'downloadBusinessDocument'])->name('businesses.documents.download');
+    Route::get('businesses/{client:code}', [AlphaTechController::class, 'businessDetails'])->name('businesses.show');
+    Route::post('businesses/{client}/documents', [AlphaTechController::class, 'storeBusinessDocument'])->name('businesses.documents.store');
 
     Route::get('policies', [AlphaTechController::class, 'policies'])->name('policies.index');
     Route::get('risks', [AlphaTechController::class, 'risks'])->name('risks.index');
